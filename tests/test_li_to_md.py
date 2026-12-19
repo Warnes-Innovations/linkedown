@@ -3,7 +3,6 @@
 from linkedown import linkedin_to_md, md_to_linkedin
 from linkedown.unicode_maps import to_bold, to_italic, to_monospace
 
-
 # ---------------------------------------------------------------------------
 # Direct li2md tests
 # ---------------------------------------------------------------------------

@@ -4,9 +4,9 @@ from linkedown.unicode_maps import (
     char_style,
     strip_styling,
     to_bold,
+    to_bold_italic,
     to_italic,
     to_monospace,
-    to_bold_italic,
 )
 
 

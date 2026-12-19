@@ -20,3 +20,5 @@ htmlcov/
 .coverage
 *.cover
 .hypothesis/
+# Local scratch: command output, throwaway venvs (see project CLAUDE.md)
+tmp/

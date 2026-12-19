@@ -124,11 +124,18 @@ def _spans_from_line(line: str) -> str:
 
 
 def _is_all_bold(line: str) -> bool:
-    """Return True if every alphanumeric character in *line* is bold Unicode."""
+    """Return True if every alphanumeric character in *line* is bold Unicode.
+
+    Characters that are neither ASCII alphanumeric nor styled (whitespace,
+    structural punctuation, and non-ASCII letters like accented characters or
+    dashes) are ignored — only ASCII alphanumerics must all be bold for a line
+    to count as a heading.
+    """
     has_alpha = False
     for c in line:
-        if c.isspace() or not c.isascii() and c not in _ALL_STYLED_TO_ASCII:
-            # structural punctuation — ignore
+        # Skip whitespace, structural punctuation, and any non-ASCII character
+        # that is not a styled code point (e.g. accented letters, em-dashes).
+        if c.isspace() or (not c.isascii() and c not in _ALL_STYLED_TO_ASCII):
             continue
         style = char_style(c)
         if style is None and (c.isalpha() or c.isdigit()):
