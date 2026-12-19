@@ -5,5 +5,5 @@
 from .li_to_md import linkedin_to_md
 from .md_to_li import md_to_linkedin
 
-__all__ = ["md_to_linkedin", "linkedin_to_md"]
+__all__ = ["linkedin_to_md", "md_to_linkedin"]
 __version__ = "0.1.0"

@@ -34,8 +34,8 @@ cat post.md | md2li
 ## MCP server
 
 ```sh
-linkedown-mcp          # stdio server for Copilot/Claude/Codex/Cline
-uvx linkedown linkedown-mcp
+linkedown-mcp                  # stdio server for Copilot/Claude/Codex/Cline
+uvx --from linkedown linkedown-mcp
 ```
 
 Tools exposed:
