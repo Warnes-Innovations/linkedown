@@ -1,6 +1,6 @@
 [project]
 name = "linkedown"
-version = "0.1.0"
+version = "0.1.1"
 description = "Bidirectional Markdown ↔ LinkedIn Unicode converter. CLI and MCP tools."
 readme = {file = "README.md", content-type = "text/markdown"}
 authors = [{name = "Gregory R. Warnes", email = "greg@warnes-innovations.com"}]
