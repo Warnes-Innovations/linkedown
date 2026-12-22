@@ -8,22 +8,24 @@ Exposes two tools for use by coding agents:
 
 Run as a standalone server:
     linkedown-mcp
-    uvx linkedown linkedown-mcp
+    uvx --from linkedown linkedown-mcp
 """
 
 from __future__ import annotations
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
+from . import __version__ as _linkedown_version
 from . import linkedin_to_md, md_to_linkedin
 
-mcp = FastMCP(
+mcp = MCPServer(
     "linkedown",
     instructions=(
         "Tools for converting between Markdown and LinkedIn Unicode formatting. "
         "Use md_to_linkedin when preparing a post for LinkedIn. "
         "Use linkedin_to_md to convert existing LinkedIn text back to Markdown."
     ),
+    version=_linkedown_version,
 )
 
 
@@ -63,7 +65,7 @@ def linkedin_to_md_tool(linkedin_text: str) -> str:
 
 
 def main() -> None:
-    mcp.run()
+    mcp.run(transport="stdio")
 
 
 if __name__ == "__main__":

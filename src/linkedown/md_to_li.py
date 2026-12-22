@@ -12,7 +12,7 @@ Changes vs. upstream:
 from __future__ import annotations
 
 import re
-from typing import Any, Final, Optional
+from typing import Any, Final
 
 import mistune
 from mistune.core import BlockState
@@ -70,7 +70,7 @@ class _LinkedInRenderer(mistune.BaseRenderer):
     def codespan(self, text: str) -> str:
         return to_monospace(text)
 
-    def block_code(self, code: str, info: Optional[str] = None) -> str:
+    def block_code(self, code: str, info: str | None = None) -> str:
         code = code.rstrip("\n")
         lines = [f"▸ {line}" for line in code.split("\n")]
         return "\n".join(lines) + "\n\n"
@@ -81,10 +81,10 @@ class _LinkedInRenderer(mistune.BaseRenderer):
     def list_item(self, text: str, **_: Any) -> str:
         return f"• {text.rstrip()}\n"
 
-    def link(self, text: str, url: str, title: Optional[str] = None) -> str:
+    def link(self, text: str, url: str, title: str | None = None) -> str:
         return f"{text} ({url})"
 
-    def image(self, alt: str, url: str, title: Optional[str] = None) -> str:
+    def image(self, alt: str, url: str, title: str | None = None) -> str:
         return f"[Image: {alt}] {url}"
 
     def block_quote(self, text: str) -> str:
@@ -134,7 +134,7 @@ class _LinkedInRenderer(mistune.BaseRenderer):
 # ---------------------------------------------------------------------------
 
 
-def md_to_linkedin(markdown_text: str, options: Optional[dict[str, Any]] = None) -> str:
+def md_to_linkedin(markdown_text: str, options: dict[str, Any] | None = None) -> str:
     """Convert Markdown text to LinkedIn-compatible Unicode-formatted text.
 
     Args:
@@ -145,11 +145,7 @@ def md_to_linkedin(markdown_text: str, options: Optional[dict[str, Any]] = None)
         LinkedIn-compatible plain-text with Unicode bold/italic/monospace.
     """
     renderer = _LinkedInRenderer()
-    plugins = []
-    try:
-        plugins = ["strikethrough", "table"]
-    except Exception:
-        pass
+    plugins = ["strikethrough", "table"]
 
     markdown = mistune.create_markdown(renderer=renderer, plugins=plugins)
     rendered = markdown(markdown_text)

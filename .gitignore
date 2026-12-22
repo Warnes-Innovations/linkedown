@@ -20,3 +20,10 @@ htmlcov/
 .coverage
 *.cover
 .hypothesis/
+# Local scratch: command output, throwaway venvs (see project CLAUDE.md)
+tmp/
+
+# uv.lock is not committed: on a Lilly machine it carries JFrog Artifactory
+# URLs (Lilly-internal infrastructure) that must not appear in a public repo.
+# Regenerate locally with `uv lock` after dependency changes.
+uv.lock

@@ -17,7 +17,6 @@ from __future__ import annotations
 
 import sys
 from pathlib import Path
-from typing import Optional
 
 import click
 from rich.console import Console
@@ -36,7 +35,7 @@ console = Console()
 # ---------------------------------------------------------------------------
 
 
-def _read(input_file: Optional[Path]) -> str:
+def _read(input_file: Path | None) -> str:
     if input_file is None or str(input_file) == "-":
         if input_file is None and sys.stdin.isatty():
             raise click.UsageError(
@@ -51,7 +50,7 @@ def _read(input_file: Optional[Path]) -> str:
     return input_file.read_text(encoding="utf-8")
 
 
-def _write(text: str, output_file: Optional[Path], copy: bool, quiet: bool) -> None:
+def _write(text: str, output_file: Path | None, copy: bool, quiet: bool) -> None:
     if copy:
         if _pyperclip is None:
             raise click.ClickException(
@@ -113,8 +112,8 @@ _QUIET_OPT = click.option(
 @_QUIET_OPT
 @click.version_option(version=__version__, prog_name="md2li")
 def md2li_main(
-    input_file: Optional[Path],
-    output_file: Optional[Path],
+    input_file: Path | None,
+    output_file: Path | None,
     copy_to_clipboard: bool,
     quiet: bool,
 ) -> None:
@@ -144,8 +143,8 @@ def md2li_main(
 @_QUIET_OPT
 @click.version_option(version=__version__, prog_name="li2md")
 def li2md_main(
-    input_file: Optional[Path],
-    output_file: Optional[Path],
+    input_file: Path | None,
+    output_file: Path | None,
     copy_to_clipboard: bool,
     quiet: bool,
 ) -> None:

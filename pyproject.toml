@@ -23,17 +23,17 @@ classifiers = [
 ]
 # md→li direction uses mistune + click + rich (same as upstream md-to-linkedin).
 # li→md direction is pure stdlib; no extra deps.
-# mcp dependency is for the MCP server.
+# mcp dependency is for the MCP server (migrated to the v2 MCPServer API).
 dependencies = [
     "click>=8.0",
     "mistune>=3.0",
-    "mcp>=1.0",
+    "mcp>=2.0",
     "rich>=13.0",
 ]
 
 [project.optional-dependencies]
 clipboard = ["pyperclip"]
-dev     = ["pytest>=8.0", "pytest-cov", "ruff", "mypy", "hatch"]
+dev     = ["pytest>=8.0", "pytest-cov", "ruff", "mypy", "types-pyperclip", "hatch"]
 
 [project.urls]
 Homepage  = "https://github.com/Warnes-Innovations/linkedown"

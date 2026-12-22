@@ -1,7 +1,7 @@
 """Tests for Markdown → LinkedIn conversion."""
 
 from linkedown import md_to_linkedin
-from linkedown.unicode_maps import strip_styling, char_style
+from linkedown.unicode_maps import char_style, strip_styling
 
 
 def test_bold_span():
